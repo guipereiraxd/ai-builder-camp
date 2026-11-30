@@ -20,76 +20,55 @@ export default function CopilotCP4() {
       <ExerciseHeader
         act="Trilha Copilot 365"
         number="CP4"
-        title="Base de conhecimento corporativa"
-        duration="35 min"
-        description="Conecte o agente do Copilot Studio aos documentos internos da empresa via SharePoint. O resultado: um assistente que responde com informações reais do seu negócio — contratos, processos, políticas, apresentações — sem precisar copiar e colar nada."
+        title="Configure seu agente no Copilot Studio"
+        duration="30 min"
+        description="O Copilot Studio é onde você cria agentes personalizados dentro do ecossistema Microsoft 365. Neste exercício você cria seu primeiro agente, escreve as instruções que definem seu comportamento e o publica no Teams — sem nenhuma linha de código."
         showLLMSelector={false}
       />
 
       {/* Context */}
       <div className="mb-8 p-4 rounded-lg" style={{ border: "1px solid rgba(0,120,212,0.2)", background: "rgba(0,120,212,0.04)" }}>
-        <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>RAG dentro do M365</p>
+        <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>Copilot Studio vs. Copilot no M365</p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>
-          Esta técnica se chama RAG: o agente busca nos seus documentos antes de responder.
-          Fora do Microsoft 365, isso exige montar uma base de conhecimento; aqui você usa o <strong style={{ color: "var(--text-2)" }}>SharePoint como fonte de conhecimento</strong> —
-          onde os documentos da empresa já estão. O Copilot Studio indexa e busca automaticamente.
+          O <strong style={{ color: "var(--text-2)" }}>Copilot Studio</strong> é a plataforma para construir agentes personalizados —
+          equivalente ao Claude Code ou Codex CLI, mas via interface visual.
+          O <strong style={{ color: "var(--text-2)" }}>Copilot no M365</strong> (Teams, Word, Excel) é o assistente embutido nos apps
+          do Office. Nesta trilha, usamos os dois: o Studio para construir, os apps para usar.
         </p>
       </div>
 
       <div className="mb-8 p-4 rounded-lg" style={{ border: "1px solid var(--border)", background: "var(--tint-2)" }}>
         <p className="text-sm font-semibold mb-2" style={{ color: "var(--text-1)" }}>Pré-requisito</p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>
-          Você precisa ter concluído o <strong style={{ color: "var(--text-2)" }}>CP1</strong> — o agente criado lá será expandido aqui.
-          Também precisa de acesso a um site SharePoint com documentos relevantes.
-          Se não tiver um site, o IT da empresa pode criar um em minutos.
+          Você precisa de uma conta Microsoft 365 com acesso ao Copilot Studio. Os planos <strong style={{ color: "var(--text-2)" }}>E3/E5 + licença Copilot</strong> ou
+          o <strong style={{ color: "var(--text-2)" }}>Copilot Studio Pay-as-you-go</strong> incluem acesso.
+          Peça ao time de TI se não tiver — ou use a trial de 30 dias em <code>aka.ms/copilotstudio</code>.
         </p>
       </div>
 
-      <Step n={1} title="Volte ao agente no Copilot Studio">
+      <Step n={1} title="Acesse o Copilot Studio">
         <p>
-          Acesse <a href="https://copilotstudio.microsoft.com" target="_blank" rel="noopener noreferrer" style={{ color: "#0078d4" }}>copilotstudio.microsoft.com</a> e
-          abra o agente que você criou no CP1.
+          Abra <a href="https://copilotstudio.microsoft.com" target="_blank" rel="noopener noreferrer" style={{ color: "#0078d4" }}>copilotstudio.microsoft.com</a> no
+          navegador e faça login com sua conta corporativa M365.
         </p>
-        <p className="mt-3">
-          No menu lateral do agente, clique em <strong style={{ color: "var(--text-1)" }}>Knowledge</strong>.
-          Esta seção controla quais fontes de dados o agente pode consultar ao responder perguntas.
+        <p className="mt-3">Na tela inicial, clique em <strong style={{ color: "var(--text-1)" }}>Create</strong> → <strong style={{ color: "var(--text-1)" }}>New agent</strong>.</p>
+        <p className="mt-2">
+          O Studio vai oferecer criação por descrição (modo chat) ou configuração manual.
+          Para este exercício, prefira a configuração manual (o nome exato do botão muda entre versões do Studio) — é mais didático ver cada campo separado.
         </p>
         <Tip>
-          Pense no Knowledge como a "gaveta de arquivos" do agente.
-          As Instructions (CP1) definem a personalidade e as regras.
-          O Knowledge define os documentos que o agente pode consultar.
+          A interface está em inglês por padrão. Você pode alterar para português em Settings → Language, mas
+          os exercícios desta trilha usam nomes de campos em inglês para facilitar a localização.
         </Tip>
       </Step>
 
-      <Step n={2} title="Adicione o SharePoint como fonte de conhecimento">
-        <p>
-          Clique em <strong style={{ color: "var(--text-1)" }}>Add knowledge</strong> → <strong style={{ color: "var(--text-1)" }}>SharePoint</strong>.
-        </p>
-        <p className="mt-3">Cole a URL do seu site SharePoint no campo que aparece. Exemplos de formatos aceitos:</p>
-        <div className="mt-2 p-3 rounded-lg font-mono text-xs" style={{ background: "var(--tint-2)", border: "1px solid var(--border)", color: "var(--text-3)" }}>
-          <p>https://suaempresa.sharepoint.com/sites/NomeDaArea</p>
-          <p className="mt-1">https://suaempresa.sharepoint.com/sites/Processos/Shared%20Documents</p>
-        </div>
-        <p className="mt-3">
-          Clique em <strong style={{ color: "var(--text-1)" }}>Add</strong>. O Studio vai iniciar a indexação dos documentos.
-          Dependendo do volume, pode levar alguns minutos.
-        </p>
-        <Warning>
-          O agente só acessa documentos que o usuário que configurou o Knowledge tem permissão de leitura.
-          Documentos confidenciais em pastas restritas não serão expostos a usuários sem permissão.
-          O controle de acesso do SharePoint é respeitado pelo Copilot Studio.
-        </Warning>
-      </Step>
-
-      <Step n={3} title="Configure o escopo dos documentos">
-        <p>
-          Após adicionar o SharePoint, você pode refinar quais documentos o agente usa.
-          Clique na fonte adicionada e configure:
-        </p>
+      <Step n={2} title="Defina a identidade do agente">
+        <p>Preencha os campos básicos do agente. Use os valores abaixo como ponto de partida — adapte para sua empresa:</p>
         <div className="mt-3 space-y-3">
           {[
-            { label: "Description", value: "Descreva o que há neste SharePoint", desc: "Ajuda o agente a saber quando usar esta fonte vs. outras" },
-            { label: "Advanced", value: "File types: PDF, DOCX, PPTX, XLSX", desc: "Restrinja a tipos de arquivo se necessário" },
+            { label: "Name", value: "Assistente [Sua Empresa]", desc: "Nome que aparece no Teams e em outros canais" },
+            { label: "Description", value: "Assistente interno da [Empresa] para perguntas sobre processos, produtos e clientes.", desc: "Descrição interna — ajuda o Studio a sugerir comportamentos" },
+            { label: "Instructions", value: "Ver passo 3", desc: "O prompt principal — define personalidade e regras" },
           ].map(({ label, value, desc }) => (
             <div key={label} className="p-3 rounded-lg" style={{ border: "1px solid var(--border)", background: "var(--tint-2)" }}>
               <div className="flex items-baseline gap-2 mb-1">
@@ -100,46 +79,69 @@ export default function CopilotCP4() {
             </div>
           ))}
         </div>
+      </Step>
+
+      <Step n={3} title="Escreva as Instructions (o prompt principal)">
+        <p>
+          O campo <strong style={{ color: "var(--text-1)" }}>Instructions</strong> é o coração do agente —
+          é onde você descreve a empresa para o agente: quem vocês são, o que vendem, como falam.
+          Cole o texto abaixo e substitua os campos em colchetes pelas informações reais da sua empresa:
+        </p>
+        <Prompt>{`Você é o assistente oficial da [NOME DA EMPRESA], uma empresa de [SETOR/DESCRIÇÃO BREVE].
+
+## Sua função
+Responder perguntas de colaboradores sobre processos internos, produtos, clientes e informações gerais da empresa.
+
+## Tom e comportamento
+- Responda sempre em português
+- Use linguagem profissional mas acessível — como um colega experiente
+- Seja direto: comece pela resposta, depois a explicação
+- Se não souber algo, diga claramente e sugira onde buscar a resposta
+
+## O que você sabe sobre a empresa
+[COLE AQUI O CONTEÚDO DO DOCUMENTO "CONTEXTO DA EMPRESA" QUE VOCÊ CRIOU NO CP0]
+
+## O que você NÃO deve fazer
+- Não inventar informações sobre a empresa
+- Não compartilhar dados de clientes ou informações confidenciais com terceiros
+- Não executar ações que não foram solicitadas`}</Prompt>
         <Tip>
-          Adicione múltiplas fontes de SharePoint — por exemplo, um site para Processos e outro para Contratos.
-          O agente busca em todas as fontes ao mesmo tempo e indica de onde veio cada informação.
+          O documento do CP0 foi feito exatamente para isso. Se ele ficou longo demais para o campo,
+          abra-o no Word e peça ao Copilot: "Resuma este documento em até 1 página, mantendo produtos, público e tom de voz".
         </Tip>
       </Step>
 
-      <Step n={4} title="Teste com perguntas reais">
+      <Step n={4} title="Teste no painel de teste">
         <p>
-          Use o painel de teste à direita para verificar se o agente está acessando os documentos corretamente.
-          Faça perguntas que você sabe que estão respondidas em algum documento do SharePoint:
+          À direita da tela de configuração há um painel de teste em tempo real.
+          Faça perguntas para verificar se o agente está respondendo conforme esperado:
         </p>
-        <Prompt>{`Qual é a política de [ASSUNTO QUE ESTÁ NUM DOCUMENTO]?`}</Prompt>
-        <Prompt>{`Me resuma o documento [NOME OU TIPO DE DOCUMENTO].`}</Prompt>
-        <Prompt>{`Quais são os passos para [PROCESSO QUE ESTÁ DOCUMENTADO]?`}</Prompt>
+        <Prompt>{`Qual é o foco principal da [Sua Empresa]?`}</Prompt>
+        <Prompt>{`Como você pode me ajudar no dia a dia de trabalho?`}</Prompt>
+        <Prompt>{`Me dê um exemplo de como você responderia a uma dúvida de processo interno.`}</Prompt>
         <p className="mt-3">
-          O agente deve responder com base no conteúdo dos documentos e citar a fonte (nome do arquivo).
-          Se não encontrar, ele dirá que não tem informação sobre aquele tema.
+          Se as respostas estiverem genéricas demais, volte ao campo Instructions e adicione mais detalhes
+          sobre a empresa. Quanto mais contexto específico, mais útil o agente se torna.
         </p>
-        <div className="mt-3 p-3 rounded-lg" style={{ border: "1px solid rgba(0,120,212,0.2)", background: "rgba(0,120,212,0.04)" }}>
-          <p className="text-sm font-semibold mb-1" style={{ color: "#0078d4" }}>Se o agente não encontrar o documento</p>
-          <p className="text-sm" style={{ color: "var(--text-3)" }}>
-            Verifique: (1) a indexação terminou? Aguarde mais alguns minutos. (2) Você tem permissão de leitura
-            para aquele arquivo no SharePoint? (3) O arquivo é de um tipo suportado? PDF, DOCX, PPTX e XLSX
-            funcionam. Arquivos ZIP, imagens e vídeos não são indexados.
-          </p>
-        </div>
+        <Warning>
+          Não adicione dados de clientes, informações financeiras confidenciais ou credenciais nas Instructions.
+          O texto do campo é acessível a qualquer pessoa que tenha permissão para editar o agente.
+        </Warning>
       </Step>
 
-      <Step n={5} title="Adicione ao Teams e compartilhe com o time">
+      <Step n={5} title="Publique no Microsoft Teams">
         <p>
-          Com o Knowledge configurado, republique o agente (Publish → Confirm) e compartilhe com o time no Teams.
+          Clique em <strong style={{ color: "var(--text-1)" }}>Publish</strong> no canto superior direito.
+          O Studio vai compilar o agente e disponibilizar os canais de publicação.
         </p>
-        <p className="mt-3">Para disponibilizar para toda a empresa:</p>
+        <p className="mt-3">Para publicar no Teams:</p>
         <div className="space-y-2 mt-3">
           {[
-            "No Studio, vá em Channels → Microsoft Teams → Edit details.",
-            "Preencha a descrição pública que o time vai ver no Teams.",
-            "Clique em Share to organization — o agente fica disponível para todos que tiverem licença.",
-            "Ou compartilhe com um grupo específico: Availability → Specific people/groups.",
-            "No Teams, o time pode adicionar o agente como um app e usá-lo em qualquer conversa.",
+            "Clique em Publish → Confirm.",
+            "No menu lateral, vá em Channels → Microsoft Teams.",
+            "Clique em Turn on Teams e confirme.",
+            "Em alguns minutos o agente aparecerá na lista de bots do Teams.",
+            "Abra o Teams, procure pelo nome do agente na barra de busca e inicie uma conversa.",
           ].map((step, i) => (
             <div key={i} className="flex gap-3 items-start">
               <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5" style={{ background: "rgba(0,120,212,0.15)", color: "#0078d4" }}>{i + 1}</span>
@@ -148,21 +150,20 @@ export default function CopilotCP4() {
           ))}
         </div>
         <Tip>
-          Este agente é o equivalente a ter um analista que leu todos os documentos internos
-          e está disponível 24h para responder perguntas da equipe. Quanto mais bem organizados
-          os documentos no SharePoint, mais precisas as respostas.
+          A publicação pode demorar 5-10 minutos para aparecer no Teams. Se não aparecer, tente
+          buscar pelo nome do agente ou reinstale o app via Apps no Teams.
         </Tip>
       </Step>
 
       <div className="mt-8 p-5 rounded-xl" style={{ border: "1px solid rgba(0,120,212,0.2)", background: "rgba(0,120,212,0.04)" }}>
         <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>✓ CP4 concluído</p>
         <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-4)" }}>
-          Seu agente agora responde com base nos documentos reais da empresa — não em conhecimento genérico.
-          O último exercício da trilha mostra como usar o Copilot diretamente no Word, Excel e PowerPoint
-          para acelerar a produção de conteúdo no seu dia a dia.
+          Você criou seu primeiro agente no Copilot Studio — com identidade, instruções e publicado no Teams.
+          No CP5 você conecta os documentos da empresa a este agente via SharePoint,
+          para que ele responda com informações específicas do seu negócio.
         </p>
         <Link href="/exercises/cp5" className="text-sm font-medium" style={{ color: "#0078d4" }}>
-          CP5: Copilot no Word, Excel e PowerPoint →
+          CP5: Base de conhecimento corporativa →
         </Link>
       </div>
 
@@ -173,7 +174,7 @@ export default function CopilotCP4() {
           ← CP3 Pesquisa e análise
         </Link>
         <Link href="/exercises/cp5" className="inline-flex items-center gap-2 px-4 py-2 text-sm transition-colors" style={{ color: "#0078d4" }}>
-          CP5 Word, Excel e PowerPoint →
+          CP5 Base de conhecimento →
         </Link>
       </div>
     </AppShell>

@@ -28,11 +28,12 @@ const ALL_EXERCISES = [
   { href: "/exercises/m6",  title: "Do zero ao SaaS",                     act: "Missões",  duration: "45 min" },
   { href: "/exercises/m7",  title: "AutoResearch Simples",                act: "Missões",  duration: "25 min" },
   { href: "/exercises/m8",  title: "AutoResearch Karpathy",               act: "Missões",  duration: "40 min" },
-  { href: "/exercises/cp1", title: "Configure seu agente no Copilot Studio", act: "Copilot", duration: "30 min" },
-  { href: "/exercises/cp2", title: "Automatize reuniões no Teams",          act: "Copilot", duration: "20 min" },
-  { href: "/exercises/cp3", title: "Pesquisa e análise com Bing",           act: "Copilot", duration: "25 min" },
-  { href: "/exercises/cp4", title: "Base de conhecimento corporativa",      act: "Copilot", duration: "35 min" },
-  { href: "/exercises/cp5", title: "Copilot no Word, Excel e PowerPoint",   act: "Copilot", duration: "25 min" },
+  { href: "/exercises/cp0", title: "Ensine ao Copilot quem é a sua empresa", act: "Copilot", duration: "20 min" },
+  { href: "/exercises/cp1", title: "Copilot no Word, Excel e PowerPoint",    act: "Copilot", duration: "25 min" },
+  { href: "/exercises/cp2", title: "Automatize reuniões no Teams",           act: "Copilot", duration: "20 min" },
+  { href: "/exercises/cp3", title: "Pesquisa e análise com Bing",            act: "Copilot", duration: "25 min" },
+  { href: "/exercises/cp4", title: "Configure seu agente no Copilot Studio", act: "Copilot", duration: "30 min" },
+  { href: "/exercises/cp5", title: "Base de conhecimento corporativa",       act: "Copilot", duration: "35 min" },
 ];
 
 // total must match the number of exercises with that act key in ALL_EXERCISES above.
@@ -41,7 +42,7 @@ const ACTS = [
   { label: "Ato II — Construa o Agente",          key: "Ato II",  color: "#4b6afc", total: 3 },
   { label: "Ato III — Conecte ao Mundo Real",     key: "Ato III", color: "#4b6afc", total: 3 },
   { label: "Ato IV — Missões",                    key: "Missões", color: "#d1a476", total: 8 },
-  { label: "Trilha Copilot 365",                  key: "Copilot", color: "#0078d4", total: 5 },
+  { label: "Trilha Copilot 365",                  key: "Copilot", color: "#0078d4", total: 6 },
 ];
 
 export default function Dashboard() {

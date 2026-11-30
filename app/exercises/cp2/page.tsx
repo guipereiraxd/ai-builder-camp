@@ -167,7 +167,7 @@ Formato adequado para colar no email ou canal do Teams.`}</Prompt>
 
       <div className="mt-6 flex items-center justify-between">
         <Link href="/exercises/cp1" className="inline-flex items-center gap-2 px-4 py-2 text-sm transition-colors" style={{ color: "var(--text-4)" }}>
-          ← CP1 Configure seu agente
+          ← CP1 Word, Excel e PowerPoint
         </Link>
         <Link href="/exercises/cp3" className="inline-flex items-center gap-2 px-4 py-2 text-sm transition-colors" style={{ color: "#0078d4" }}>
           CP3 Pesquisa e análise →

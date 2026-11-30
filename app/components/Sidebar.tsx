@@ -41,11 +41,12 @@ const nav = [
   { label: "M7 AutoResearch Simples", href: "/exercises/m7", duration: "25 min", mission: true },
   { label: "M8 AutoResearch Karpathy", href: "/exercises/m8", duration: "40 min", mission: true },
   { type: "divider", label: "Trilha Copilot 365", copilot: true },
-  { label: "CP1 Agente no Copilot Studio", href: "/exercises/cp1", duration: "30 min", copilot: true },
+  { label: "CP0 Contexto da empresa", href: "/exercises/cp0", duration: "20 min", copilot: true },
+  { label: "CP1 Word, Excel e PowerPoint", href: "/exercises/cp1", duration: "25 min", copilot: true },
   { label: "CP2 Reuniões no Teams", href: "/exercises/cp2", duration: "20 min", copilot: true },
   { label: "CP3 Pesquisa com Bing", href: "/exercises/cp3", duration: "25 min", copilot: true },
-  { label: "CP4 Conhecimento no SharePoint", href: "/exercises/cp4", duration: "35 min", copilot: true },
-  { label: "CP5 Word, Excel e PowerPoint", href: "/exercises/cp5", duration: "25 min", copilot: true },
+  { label: "CP4 Agente no Copilot Studio", href: "/exercises/cp4", duration: "30 min", copilot: true },
+  { label: "CP5 Conhecimento no SharePoint", href: "/exercises/cp5", duration: "35 min", copilot: true },
 ];
 
 function LLMSwitcher() {

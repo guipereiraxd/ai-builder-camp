@@ -70,7 +70,7 @@ export default function ExercisesPage() {
             <p className="text-sm font-semibold text-white mb-1">Você usa Copilot: comece pela trilha Copilot 365</p>
             <p className="text-sm leading-relaxed" style={{ color: "var(--text-4)" }}>
               Não precisa instalar nada. Você só precisa de uma conta Microsoft 365 com licença Copilot.
-              Se não tiver acesso ao Copilot Studio, fale com o TI da sua empresa antes do CP1.
+              Comece pelo CP0. O Copilot Studio só entra no CP4 — se não tiver acesso a ele, fale com o TI até lá.
             </p>
           </div>
           <a
@@ -321,11 +321,12 @@ export default function ExercisesPage() {
             <p className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: "rgba(0,120,212,0.6)" }}>Copilot 365 — Microsoft 365 com IA</p>
           </div>
           {[
-            { href: "/exercises/cp1", n: "CP1", title: "Configure seu agente no Copilot Studio", desc: "Crie um agente personalizado com instruções da empresa e publique no Teams.", time: "30 min" },
-            { href: "/exercises/cp2", n: "CP2", title: "Automatize reuniões no Teams", desc: "Transcrição, resumo e action items automáticos — sem tomar nota.", time: "20 min" },
-            { href: "/exercises/cp3", n: "CP3", title: "Pesquisa e análise com Bing", desc: "Inteligência de mercado com dados de hoje, direto no Copilot.", time: "25 min" },
-            { href: "/exercises/cp4", n: "CP4", title: "Base de conhecimento corporativa", desc: "Conecte o agente ao SharePoint — ele passa a responder com seus documentos.", time: "35 min" },
-            { href: "/exercises/cp5", n: "CP5", title: "Copilot no Word, Excel e PowerPoint", desc: "Prompts práticos para acelerar documentos, análises e apresentações.", time: "25 min" },
+            { href: "/exercises/cp0", n: "CP0", title: "Ensine ao Copilot quem é a sua empresa", desc: "O Copilot entrevista você e gera o documento de contexto usado em toda a trilha.", time: "20 min" },
+            { href: "/exercises/cp1", n: "CP1", title: "Copilot no Word, Excel e PowerPoint", desc: "Use: documentos, análises e apresentações com o contexto da empresa.", time: "25 min" },
+            { href: "/exercises/cp2", n: "CP2", title: "Automatize reuniões no Teams", desc: "Use: transcrição, resumo e action items automáticos — sem tomar nota.", time: "20 min" },
+            { href: "/exercises/cp3", n: "CP3", title: "Pesquisa e análise com Bing", desc: "Use: inteligência de mercado com dados de hoje, direto no Copilot.", time: "25 min" },
+            { href: "/exercises/cp4", n: "CP4", title: "Configure seu agente no Copilot Studio", desc: "Construa: um agente com o contexto da empresa, publicado no Teams.", time: "30 min" },
+            { href: "/exercises/cp5", n: "CP5", title: "Base de conhecimento corporativa", desc: "Construa: conecte o agente ao SharePoint e ele responde com seus documentos.", time: "35 min" },
           ].map(({ href, n, title, desc, time }) => (
             <Link
               key={href}

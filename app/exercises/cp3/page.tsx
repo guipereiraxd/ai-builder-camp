@@ -141,11 +141,11 @@ Formato: lista ordenada por relevância, com fonte e data de cada afirmação.`}
         <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>✓ CP3 concluído</p>
         <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-4)" }}>
           Você tem agora uma forma de fazer inteligência de mercado em minutos,
-          com fontes citadas e resultado colaborativo. O próximo exercício conecta o agente
-          que você criou no CP1 aos documentos internos da empresa via SharePoint.
+          com fontes citadas e resultado colaborativo. Até aqui você usou o Copilot pronto.
+          A partir do CP4 você muda de papel: passa a construir um agente para o seu time.
         </p>
         <Link href="/exercises/cp4" className="text-sm font-medium" style={{ color: "#0078d4" }}>
-          CP4: Base de conhecimento corporativa →
+          CP4: Configure seu agente no Copilot Studio →
         </Link>
       </div>
 
@@ -156,7 +156,7 @@ Formato: lista ordenada por relevância, com fonte e data de cada afirmação.`}
           ← CP2 Automatize reuniões
         </Link>
         <Link href="/exercises/cp4" className="inline-flex items-center gap-2 px-4 py-2 text-sm transition-colors" style={{ color: "#0078d4" }}>
-          CP4 Base de conhecimento →
+          CP4 Configure seu agente →
         </Link>
       </div>
     </AppShell>
