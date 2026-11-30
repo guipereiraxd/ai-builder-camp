@@ -6,11 +6,20 @@ import { useEffect, useState } from "react";
 import { LLM_CONFIG, type LLMChoice, useProgress, useLLMPreference } from "./ExerciseComponents";
 import { ThemeToggle } from "./ThemeToggle";
 
-const nav = [
+type NavItem = {
+  label: string; href?: string; type?: "divider"; duration?: string;
+  secret?: boolean; canvas?: boolean; mission?: boolean; gold?: boolean; copilot?: boolean;
+};
+
+const setupItem: NavItem = { label: "Setup", href: "/setup" };
+const baseNav: NavItem[] = [
   { label: "Início", href: "/dashboard" },
-  { label: "Setup", href: "/setup" },
   { label: "Exercícios", href: "/exercises" },
   { label: "🔒 Secret Zone", href: "/secret-zone", secret: true },
+];
+
+// Tracks that need a CLI agent (Claude Code, Codex, Gemini CLI)
+const cliNav: NavItem[] = [
   { type: "divider", label: "Ato I — Entenda o poder dos Agentes" },
   { label: "1.1 Seu primeiro produto", href: "/exercises/1-1", duration: "10 min" },
   { label: "1.2 Com contexto da empresa", href: "/exercises/1-2", duration: "20 min" },
@@ -40,6 +49,9 @@ const nav = [
   { label: "🔬 AutoResearch", href: "/auto-research", canvas: true },
   { label: "M7 AutoResearch Simples", href: "/exercises/m7", duration: "25 min", mission: true },
   { label: "M8 AutoResearch Karpathy", href: "/exercises/m8", duration: "40 min", mission: true },
+];
+
+const copilotNav: NavItem[] = [
   { type: "divider", label: "Trilha Copilot 365", copilot: true },
   { label: "CP0 Contexto da empresa", href: "/exercises/cp0", duration: "20 min", copilot: true },
   { label: "CP1 Word, Excel e PowerPoint", href: "/exercises/cp1", duration: "25 min", copilot: true },
@@ -50,6 +62,54 @@ const nav = [
   { label: "CP6 Agente que age", href: "/exercises/cp6", duration: "35 min", copilot: true },
   { label: "CP7 Governança", href: "/exercises/cp7", duration: "25 min", copilot: true },
 ];
+
+const allExerciseItems = [...cliNav, ...copilotNav].filter(item => item.href && item.duration);
+
+// Order depends on the chosen tool: Copilot users see their track first and skip Setup.
+// Before any choice, only the general links are shown (the tracks appear after the pick).
+function buildNav(llm: LLMChoice, chosen: boolean): NavItem[] {
+  if (!chosen) return baseNav;
+  if (llm === "copilot") return [...baseNav, ...copilotNav, ...cliNav];
+  return [baseNav[0], setupItem, ...baseNav.slice(1), ...cliNav, ...copilotNav];
+}
+
+// Annotate each nav item with the label of its parent divider group
+function withGroups(items: NavItem[]) {
+  return items.map((item, i) => {
+    let group = "";
+    for (let j = i - 1; j >= 0; j--) {
+      if (items[j].type === "divider") { group = items[j].label; break; }
+    }
+    return { ...item, group };
+  });
+}
+
+function ToolPicker({ onPick }: { onPick: (v: LLMChoice) => void }) {
+  return (
+    <div className="m-3 p-3 rounded-lg" style={{ border: "1px solid var(--border)", background: "var(--tint-2)" }}>
+      <p className="text-xs font-semibold mb-1" style={{ color: "var(--text-1)" }}>Qual ferramenta de IA você usa?</p>
+      <p className="text-[11px] leading-relaxed mb-3" style={{ color: "var(--text-4)" }}>
+        Escolha para ver a sua trilha. Dá para mudar depois.
+      </p>
+      <div className="grid grid-cols-2 gap-1.5">
+        {(["claude", "openai", "gemini", "copilot"] as LLMChoice[]).map((key) => {
+          const c = LLM_CONFIG[key];
+          return (
+            <button
+              key={key}
+              onClick={() => onPick(key)}
+              className="flex items-center gap-1.5 px-2 py-2 rounded-md text-xs font-medium transition-opacity hover:opacity-80"
+              style={{ background: c.bg, color: c.color }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: c.color }} />
+              {c.vendor}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 function LLMSwitcher() {
   const [llm, setLlmPreference] = useLLMPreference();
@@ -106,20 +166,19 @@ function LLMSwitcher() {
 
 const COLLAPSED_KEY = "aibc-sidebar-collapsed";
 
-// Annotate each nav item with the label of its parent divider group
-const processedNav = nav.map((item, i) => {
-  let group = "";
-  for (let j = i - 1; j >= 0; j--) {
-    if (nav[j].type === "divider") { group = nav[j].label!; break; }
-  }
-  return { ...item, group };
-});
 
 export default function Sidebar() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [mounted, setMounted] = useState(false);
-  const { isCompleted } = useProgress();
+  const { isCompleted, mounted: progressMounted } = useProgress();
+  const [llm, selectLlm, llmMounted, llmChosen] = useLLMPreference();
+
+  // Students who already did CLI exercises before the picker existed count as having chosen.
+  const hasCliProgress = progressMounted && cliNav.some(item => item.href && item.duration && isCompleted(item.href));
+  const ready = llmMounted && progressMounted;
+  const chosen = llmChosen || hasCliProgress;
+  const processedNav = withGroups(ready ? buildNav(llm, chosen) : baseNav);
 
   // Which group contains the currently active page
   const activeGroup = processedNav.find(
@@ -157,7 +216,7 @@ export default function Sidebar() {
 
   const isOpen = (label: string) => !mounted || !collapsed.has(label);
 
-  const exerciseItems = nav.filter(item => item.href && item.duration);
+  const exerciseItems = allExerciseItems;
   const totalExercises = exerciseItems.length;
   const completedCount = mounted ? exerciseItems.filter(item => isCompleted(item.href!)).length : 0;
   const progressPct = totalExercises > 0 ? Math.round((completedCount / totalExercises) * 100) : 0;
@@ -194,11 +253,14 @@ export default function Sidebar() {
         </div>
       </div>
 
-      {/* LLM Switcher */}
-      <div className="px-3 py-3" style={{ background: "var(--surface)", borderBottom: "1px solid var(--border)" }}>
-        <p className="text-[10px] uppercase tracking-widest mb-1.5 px-1" style={{ color: "var(--text-5)" }}>Ferramenta de IA</p>
-        <LLMSwitcher />
-      </div>
+      {/* LLM Switcher — or, before any choice, a picker that unlocks the right track */}
+      {ready && chosen && (
+        <div className="px-3 py-3" style={{ background: "var(--surface)", borderBottom: "1px solid var(--border)" }}>
+          <p className="text-[10px] uppercase tracking-widest mb-1.5 px-1" style={{ color: "var(--text-5)" }}>Ferramenta de IA</p>
+          <LLMSwitcher />
+        </div>
+      )}
+      {ready && !chosen && <ToolPicker onPick={selectLlm} />}
 
       {/* Nav */}
       <nav className="flex-1 p-3 space-y-0.5">

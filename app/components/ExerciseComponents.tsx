@@ -338,17 +338,22 @@ export const LLM_CONFIG: Record<LLMChoice, {
  * Returns [current, setter, mounted]. mounted is false on first render (SSR/hydration);
  * callers should suppress LLM-specific output until true to avoid a hydration mismatch.
  */
-export function useLLMPreference(): [LLMChoice, (v: LLMChoice) => void, boolean] {
+// Returns [llm, select, mounted, chosen]. `chosen` is false until the user has
+// explicitly picked a tool (nothing saved yet) — `llm` falls back to "claude" meanwhile.
+export function useLLMPreference(): [LLMChoice, (v: LLMChoice) => void, boolean, boolean] {
   const [llm, setLlm] = useState<LLMChoice>("claude");
   const [mounted, setMounted] = useState(false);
+  const [chosen, setChosen] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem(LLM_KEY);
-    if (saved === "claude" || saved === "openai" || saved === "gemini" || saved === "copilot") setLlm(saved);
+    if (saved === "claude" || saved === "openai" || saved === "gemini" || saved === "copilot") { setLlm(saved); setChosen(true); }
     setMounted(true);
     const handler = (e: StorageEvent) => {
-      if (e.key === LLM_KEY && (e.newValue === "claude" || e.newValue === "openai" || e.newValue === "gemini" || e.newValue === "copilot"))
+      if (e.key === LLM_KEY && (e.newValue === "claude" || e.newValue === "openai" || e.newValue === "gemini" || e.newValue === "copilot")) {
         setLlm(e.newValue);
+        setChosen(true);
+      }
     };
     window.addEventListener("storage", handler);
     return () => window.removeEventListener("storage", handler);
@@ -356,15 +361,16 @@ export function useLLMPreference(): [LLMChoice, (v: LLMChoice) => void, boolean]
 
   const select = (val: LLMChoice) => {
     setLlm(val);
+    setChosen(true);
     localStorage.setItem(LLM_KEY, val);
     window.dispatchEvent(new StorageEvent("storage", { key: LLM_KEY, newValue: val }));
   };
 
-  return [llm, select, mounted];
+  return [llm, select, mounted, chosen];
 }
 
 export function LLMSelector() {
-  const [llm, select, mounted] = useLLMPreference();
+  const [llm, select, mounted, chosen] = useLLMPreference();
   if (!mounted) return null;
 
   return (
@@ -376,7 +382,7 @@ export function LLMSelector() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {(["claude", "openai", "gemini", "copilot"] as LLMChoice[]).map((key) => {
           const cfg = LLM_CONFIG[key];
-          const active = llm === key;
+          const active = chosen && llm === key;
           return (
             <button
               key={key}
@@ -394,7 +400,9 @@ export function LLMSelector() {
         })}
       </div>
       <p className="text-xs mt-3" style={{ color: "var(--text-4)" }}>
-        {LLM_CONFIG[llm].hasCLI ? (
+        {!chosen ? (
+          <>Escolha uma opção para ver a sua trilha. Enquanto isso, os comandos aparecem para o <strong style={{ color: "var(--text-2)" }}>Claude Code</strong>.</>
+        ) : LLM_CONFIG[llm].hasCLI ? (
           <>✓ Usando <strong style={{ color: "var(--text-2)" }}>{LLM_CONFIG[llm].name}</strong> — comando:{" "}
           <code style={{ color: LLM_CONFIG[llm].color }}>{LLM_CONFIG[llm].command}</code>.
           Você pode mudar a qualquer momento.</>
