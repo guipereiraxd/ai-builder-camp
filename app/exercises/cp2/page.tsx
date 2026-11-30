@@ -23,6 +23,7 @@ export default function CopilotCP2() {
         title="Automatize reuniões no Teams"
         duration="20 min"
         description="O Copilot no Teams transcreve, resume e extrai ações de qualquer reunião — automaticamente. Neste exercício você aprende a configurar, usar e distribuir o output de reuniões para o time sem esforço manual."
+        showLLMSelector={false}
       />
 
       {/* Context */}
@@ -31,7 +32,7 @@ export default function CopilotCP2() {
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>
           Sem Copilot: alguém precisa tomar notas, lembrar o que foi decidido e criar ata depois.
           Com Copilot: a transcrição é automática, o resumo é gerado em segundos e os próximos passos aparecem com dono e prazo.
-          O equivalente à Missão M1 desta trilha — mas sem nenhum terminal ou prompt manual.
+          Tudo isso sem sair do Teams e sem instalar nada.
         </p>
       </div>
 
@@ -126,8 +127,8 @@ Formato adequado para colar no email ou canal do Teams.`}</Prompt>
           <div className="p-4 rounded-lg" style={{ border: "1px solid var(--border)", background: "var(--tint-2)" }}>
             <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-1)" }}>Via Loop ou Planner</p>
             <p className="text-sm" style={{ color: "var(--text-3)" }}>
-              O Teams pode exportar os action items diretamente para o Microsoft Planner como tarefas.
-              No Recap, clique em "Create tasks" para transferir automaticamente os próximos passos.
+              Copie os action items do Recap para o Planner ou para uma página do Loop compartilhada com o time.
+              Dependendo da versão do Teams da sua empresa, o Recap pode oferecer um atalho para criar as tarefas direto.
             </p>
           </div>
         </div>

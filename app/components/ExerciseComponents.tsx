@@ -239,12 +239,14 @@ export function ExerciseHeader({
   title,
   duration,
   description,
+  showLLMSelector = true,
 }: {
   act: string;
   number: string;
   title: string;
   duration: string;
   description: string;
+  showLLMSelector?: boolean;
 }) {
   return (
     <div className="mb-10">
@@ -264,9 +266,11 @@ export function ExerciseHeader({
       </h1>
       <p className="text-base md:text-lg leading-relaxed" style={{ color: "var(--text-2)" }}>{description}</p>
       <div className="mt-6" style={{ borderTop: `1px solid ${BORDER}` }} />
-      <div className="mt-6">
-        <LLMSelector />
-      </div>
+      {showLLMSelector && (
+        <div className="mt-6">
+          <LLMSelector />
+        </div>
+      )}
     </div>
   );
 }
@@ -334,7 +338,7 @@ export const LLM_CONFIG: Record<LLMChoice, {
  * Returns [current, setter, mounted]. mounted is false on first render (SSR/hydration);
  * callers should suppress LLM-specific output until true to avoid a hydration mismatch.
  */
-function useLLMPreference(): [LLMChoice, (v: LLMChoice) => void, boolean] {
+export function useLLMPreference(): [LLMChoice, (v: LLMChoice) => void, boolean] {
   const [llm, setLlm] = useState<LLMChoice>("claude");
   const [mounted, setMounted] = useState(false);
 

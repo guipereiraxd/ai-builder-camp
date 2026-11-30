@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LLM_KEY, LLM_CONFIG, type LLMChoice, useProgress } from "./ExerciseComponents";
+import { LLM_CONFIG, type LLMChoice, useProgress, useLLMPreference } from "./ExerciseComponents";
 import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
@@ -40,28 +40,21 @@ const nav = [
   { label: "🔬 AutoResearch", href: "/auto-research", canvas: true },
   { label: "M7 AutoResearch Simples", href: "/exercises/m7", duration: "25 min", mission: true },
   { label: "M8 AutoResearch Karpathy", href: "/exercises/m8", duration: "40 min", mission: true },
+  { type: "divider", label: "Trilha Copilot 365", copilot: true },
+  { label: "CP1 Agente no Copilot Studio", href: "/exercises/cp1", duration: "30 min", copilot: true },
+  { label: "CP2 Reuniões no Teams", href: "/exercises/cp2", duration: "20 min", copilot: true },
+  { label: "CP3 Pesquisa com Bing", href: "/exercises/cp3", duration: "25 min", copilot: true },
+  { label: "CP4 Conhecimento no SharePoint", href: "/exercises/cp4", duration: "35 min", copilot: true },
+  { label: "CP5 Word, Excel e PowerPoint", href: "/exercises/cp5", duration: "25 min", copilot: true },
 ];
 
 function LLMSwitcher() {
-  const [llm, setLlm] = useState<LLMChoice>("claude");
+  const [llm, setLlmPreference] = useLLMPreference();
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(LLM_KEY);
-    if (saved === "claude" || saved === "openai" || saved === "gemini") setLlm(saved);
-    const handler = (e: StorageEvent) => {
-      if (e.key === LLM_KEY && (e.newValue === "claude" || e.newValue === "openai" || e.newValue === "gemini"))
-        setLlm(e.newValue);
-    };
-    window.addEventListener("storage", handler);
-    return () => window.removeEventListener("storage", handler);
-  }, []);
-
   const select = (val: LLMChoice) => {
-    setLlm(val);
     setOpen(false);
-    localStorage.setItem(LLM_KEY, val);
-    window.dispatchEvent(new StorageEvent("storage", { key: LLM_KEY, newValue: val }));
+    setLlmPreference(val);
   };
 
   const cfg = LLM_CONFIG[llm];
@@ -86,7 +79,7 @@ function LLMSwitcher() {
           className="absolute bottom-full left-0 right-0 mb-1 rounded-lg overflow-hidden z-50"
           style={{ border: "1px solid var(--border)", background: "var(--surface)" }}
         >
-          {(["claude", "openai", "gemini"] as LLMChoice[]).map((key) => {
+          {(["claude", "openai", "gemini", "copilot"] as LLMChoice[]).map((key) => {
             const c = LLM_CONFIG[key];
             const active = llm === key;
             return (
@@ -218,11 +211,11 @@ export default function Sidebar() {
                 <div className="flex items-center gap-2 min-w-0">
                   <span
                     className="shrink-0 h-px w-3"
-                    style={{ background: item.gold ? "rgba(209,164,118,0.4)" : "var(--border)" }}
+                    style={{ background: item.gold ? "rgba(209,164,118,0.4)" : item.copilot ? "rgba(0,120,212,0.5)" : "var(--border)" }}
                   />
                   <p
                     className="text-[10px] font-semibold uppercase tracking-widest text-left truncate"
-                    style={{ color: item.gold ? "rgba(209,164,118,0.6)" : "var(--text-4)" }}
+                    style={{ color: item.gold ? "rgba(209,164,118,0.6)" : item.copilot ? "rgba(0,120,212,0.8)" : "var(--text-4)" }}
                   >
                     {item.label}
                   </p>
@@ -247,8 +240,9 @@ export default function Sidebar() {
           const isMission = item.mission;
           const isSecret = item.secret;
           const isCanvas = item.canvas;
+          const isCopilot = item.copilot;
 
-          const accentColor = isSecret ? "#f87171" : isMission ? "#d1a476" : isCanvas ? "#a78bfa" : "#4b6afc";
+          const accentColor = isSecret ? "#f87171" : isMission ? "#d1a476" : isCanvas ? "#a78bfa" : isCopilot ? "#0078d4" : "#4b6afc";
           const inactiveColor = isSecret ? "rgba(239,68,68,0.7)" : isCanvas ? "rgba(139,92,246,0.8)" : "var(--text-2)";
 
           return (
@@ -261,7 +255,7 @@ export default function Sidebar() {
                   ? {
                       paddingLeft: "10px",
                       paddingRight: "12px",
-                      background: isSecret ? "rgba(239,68,68,0.10)" : isMission ? "rgba(209,164,118,0.10)" : isCanvas ? "rgba(139,92,246,0.10)" : "rgba(75,106,252,0.10)",
+                      background: isSecret ? "rgba(239,68,68,0.10)" : isMission ? "rgba(209,164,118,0.10)" : isCanvas ? "rgba(139,92,246,0.10)" : isCopilot ? "rgba(0,120,212,0.10)" : "rgba(75,106,252,0.10)",
                       color: accentColor,
                       borderLeft: `2px solid ${accentColor}`,
                     }

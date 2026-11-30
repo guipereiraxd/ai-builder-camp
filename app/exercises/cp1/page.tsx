@@ -23,6 +23,7 @@ export default function CopilotCP1() {
         title="Configure seu agente no Copilot Studio"
         duration="30 min"
         description="O Copilot Studio é onde você cria agentes personalizados dentro do ecossistema Microsoft 365. Neste exercício você cria seu primeiro agente, escreve as instruções que definem seu comportamento e o publica no Teams — sem nenhuma linha de código."
+        showLLMSelector={false}
       />
 
       {/* Context */}
@@ -53,7 +54,7 @@ export default function CopilotCP1() {
         <p className="mt-3">Na tela inicial, clique em <strong style={{ color: "var(--text-1)" }}>Create</strong> → <strong style={{ color: "var(--text-1)" }}>New agent</strong>.</p>
         <p className="mt-2">
           O Studio vai oferecer criação por descrição (modo chat) ou configuração manual.
-          Para este exercício, escolha <strong style={{ color: "var(--text-1)" }}>Skip to configure</strong> — é mais didático ver cada campo separado.
+          Para este exercício, prefira a configuração manual (o nome exato do botão muda entre versões do Studio) — é mais didático ver cada campo separado.
         </p>
         <Tip>
           A interface está em inglês por padrão. Você pode alterar para português em Settings → Language, mas
@@ -83,7 +84,7 @@ export default function CopilotCP1() {
       <Step n={3} title="Escreva as Instructions (o prompt principal)">
         <p>
           O campo <strong style={{ color: "var(--text-1)" }}>Instructions</strong> é o coração do agente —
-          equivale ao arquivo de contexto da empresa que você criou no exercício 1.2.
+          é onde você descreve a empresa para o agente: quem vocês são, o que vendem, como falam.
           Cole o texto abaixo e substitua os campos em colchetes pelas informações reais da sua empresa:
         </p>
         <Prompt>{`Você é o assistente oficial da [NOME DA EMPRESA], uma empresa de [SETOR/DESCRIÇÃO BREVE].
@@ -105,8 +106,8 @@ Responder perguntas de colaboradores sobre processos internos, produtos, cliente
 - Não compartilhar dados de clientes ou informações confidenciais com terceiros
 - Não executar ações que não foram solicitadas`}</Prompt>
         <Tip>
-          Se você já fez o exercício 1.2 desta trilha e tem um arquivo de contexto, copie o conteúdo dele
-          aqui. O agente do Copilot Studio usa as Instructions da mesma forma que o Claude Code usa o CLAUDE.md.
+          Se a empresa já tem um documento de apresentação institucional, um onboarding ou um manual de marca,
+          use-o como base. Cole os trechos mais importantes e peça ao próprio Copilot para resumir o resto.
         </Tip>
       </Step>
 
@@ -158,7 +159,7 @@ Responder perguntas de colaboradores sobre processos internos, produtos, cliente
         <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>✓ CP1 concluído</p>
         <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-4)" }}>
           Você criou seu primeiro agente no Copilot Studio — com identidade, instruções e publicado no Teams.
-          O próximo exercício adiciona dados reais da empresa a esse agente via SharePoint,
+          No CP4 você volta a este agente e conecta os documentos da empresa via SharePoint,
           para que ele responda com informações específicas do seu negócio.
         </p>
         <Link href="/exercises/cp2" className="text-sm font-medium" style={{ color: "#0078d4" }}>

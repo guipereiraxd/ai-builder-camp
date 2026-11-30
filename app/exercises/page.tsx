@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import AppShell from "../components/AppShell";
-import { LLMSelector } from "../components/ExerciseComponents";
+import { LLMSelector, useLLMPreference } from "../components/ExerciseComponents";
 
 const acts = [
   {
@@ -41,6 +41,7 @@ const acts = [
 ];
 
 export default function ExercisesPage() {
+  const [llm, , mounted] = useLLMPreference();
   return (
     <AppShell>
       {/* Intro */}
@@ -60,7 +61,27 @@ export default function ExercisesPage() {
       {/* LLM Selector */}
       <LLMSelector />
 
-      {/* Setup CTA */}
+      {mounted && llm === "copilot" ? (
+        <div
+          className="mb-10 p-5 rounded-xl flex flex-col sm:flex-row sm:items-center gap-4"
+          style={{ border: "1px solid rgba(0,120,212,0.3)", background: "rgba(0,120,212,0.05)" }}
+        >
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-white mb-1">Você usa Copilot: comece pela trilha Copilot 365</p>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--text-4)" }}>
+              Não precisa instalar nada. Você só precisa de uma conta Microsoft 365 com licença Copilot.
+              Se não tiver acesso ao Copilot Studio, fale com o TI da sua empresa antes do CP1.
+            </p>
+          </div>
+          <a
+            href="#copilot"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-opacity hover:opacity-80 shrink-0"
+            style={{ background: "rgba(0,120,212,0.15)", color: "#0078d4", border: "1px solid rgba(0,120,212,0.3)" }}
+          >
+            Ir para a trilha ↓
+          </a>
+        </div>
+      ) : (
       <div
         className="mb-10 p-5 rounded-xl flex flex-col sm:flex-row sm:items-center gap-4"
         style={{ border: "1px solid #2a3a2a", background: "rgba(75,200,100,0.04)" }}
@@ -80,6 +101,7 @@ export default function ExercisesPage() {
           Guia de instalação →
         </Link>
       </div>
+      )}
 
       <div className="mb-8 border-t" style={{ borderColor: "var(--border-sub)" }} />
 
@@ -295,7 +317,7 @@ export default function ExercisesPage() {
             </Link>
           ))}
           {/* Copilot 365 divider */}
-          <div className="pt-3 pb-1">
+          <div id="copilot" className="pt-3 pb-1 scroll-mt-6">
             <p className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: "rgba(0,120,212,0.6)" }}>Copilot 365 — Microsoft 365 com IA</p>
           </div>
           {[

@@ -23,15 +23,15 @@ export default function CopilotCP4() {
         title="Base de conhecimento corporativa"
         duration="35 min"
         description="Conecte o agente do Copilot Studio aos documentos internos da empresa via SharePoint. O resultado: um assistente que responde com informações reais do seu negócio — contratos, processos, políticas, apresentações — sem precisar copiar e colar nada."
+        showLLMSelector={false}
       />
 
       {/* Context */}
       <div className="mb-8 p-4 rounded-lg" style={{ border: "1px solid rgba(0,120,212,0.2)", background: "rgba(0,120,212,0.04)" }}>
         <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>RAG dentro do M365</p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>
-          Este exercício é o equivalente M365 das missões M4 e M5 desta trilha (RAG Simples e RAG Avançado).
-          A diferença: em vez de arquivos <code>.md</code> ou uma base vetorial customizada,
-          você usa o <strong style={{ color: "var(--text-2)" }}>SharePoint como fonte de conhecimento</strong> —
+          Esta técnica se chama RAG: o agente busca nos seus documentos antes de responder.
+          Fora do Microsoft 365, isso exige montar uma base de conhecimento; aqui você usa o <strong style={{ color: "var(--text-2)" }}>SharePoint como fonte de conhecimento</strong> —
           onde os documentos da empresa já estão. O Copilot Studio indexa e busca automaticamente.
         </p>
       </div>

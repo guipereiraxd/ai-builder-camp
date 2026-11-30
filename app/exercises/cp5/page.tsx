@@ -23,6 +23,7 @@ export default function CopilotCP5() {
         title="Copilot no Word, Excel e PowerPoint"
         duration="25 min"
         description="O Copilot está integrado em todos os apps do Microsoft 365. Neste exercício você aprende os prompts mais úteis para acelerar sua produção de documentos, análises e apresentações no dia a dia."
+        showLLMSelector={false}
       />
 
       {/* Context */}

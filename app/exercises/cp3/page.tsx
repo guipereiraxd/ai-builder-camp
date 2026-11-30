@@ -23,6 +23,7 @@ export default function CopilotCP3() {
         title="Pesquisa e análise com Bing"
         duration="25 min"
         description="O Copilot no Microsoft 365 tem acesso direto ao Bing — o que significa que você pode pedir análises de mercado, monitoramento de concorrentes e pesquisas setoriais com dados de hoje, sem copiar e colar de outros sites."
+        showLLMSelector={false}
       />
 
       {/* Context */}
@@ -30,15 +31,15 @@ export default function CopilotCP3() {
         <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>Copilot com web grounding</p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>
           O Copilot pode usar duas fontes: seus dados internos do M365 (emails, documentos, reuniões) e a web via Bing.
-          Neste exercício usamos a web. O resultado é similar ao exercício 2.1 e ao M7 desta trilha —
-          mas sem configurar MCP ou API keys: o Bing já está integrado.
+          Neste exercício usamos a web. Não é preciso configurar nada: o Bing já está integrado.
+          Se o Copilot responder que não pode buscar na web, a busca pode ter sido desativada pelo TI — vale perguntar.
         </p>
       </div>
 
       <Step n={1} title="Abra o Copilot com acesso à web">
         <p>
-          Acesse <a href="https://copilot.microsoft.com" target="_blank" rel="noopener noreferrer" style={{ color: "#0078d4" }}>copilot.microsoft.com</a> ou
-          abra o Copilot pelo Microsoft Edge (ícone no canto superior direito).
+          Acesse <a href="https://m365copilot.com" target="_blank" rel="noopener noreferrer" style={{ color: "#0078d4" }}>m365copilot.com</a> (versão corporativa) ou
+          abra o app Microsoft 365 Copilot no Teams ou no Edge.
           Faça login com sua conta corporativa M365.
         </p>
         <p className="mt-3">

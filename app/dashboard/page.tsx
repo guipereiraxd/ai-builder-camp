@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import AppShell from "../components/AppShell";
-import { PROGRESS_KEY } from "../components/ExerciseComponents";
+import { PROGRESS_KEY, useLLMPreference } from "../components/ExerciseComponents";
 
 // Order matters: nextExercise walks this array to find the first incomplete item,
 // so the sequence here defines the suggested curriculum path shown on the dashboard.
@@ -28,6 +28,11 @@ const ALL_EXERCISES = [
   { href: "/exercises/m6",  title: "Do zero ao SaaS",                     act: "Missões",  duration: "45 min" },
   { href: "/exercises/m7",  title: "AutoResearch Simples",                act: "Missões",  duration: "25 min" },
   { href: "/exercises/m8",  title: "AutoResearch Karpathy",               act: "Missões",  duration: "40 min" },
+  { href: "/exercises/cp1", title: "Configure seu agente no Copilot Studio", act: "Copilot", duration: "30 min" },
+  { href: "/exercises/cp2", title: "Automatize reuniões no Teams",          act: "Copilot", duration: "20 min" },
+  { href: "/exercises/cp3", title: "Pesquisa e análise com Bing",           act: "Copilot", duration: "25 min" },
+  { href: "/exercises/cp4", title: "Base de conhecimento corporativa",      act: "Copilot", duration: "35 min" },
+  { href: "/exercises/cp5", title: "Copilot no Word, Excel e PowerPoint",   act: "Copilot", duration: "25 min" },
 ];
 
 // total must match the number of exercises with that act key in ALL_EXERCISES above.
@@ -36,12 +41,14 @@ const ACTS = [
   { label: "Ato II — Construa o Agente",          key: "Ato II",  color: "#4b6afc", total: 3 },
   { label: "Ato III — Conecte ao Mundo Real",     key: "Ato III", color: "#4b6afc", total: 3 },
   { label: "Ato IV — Missões",                    key: "Missões", color: "#d1a476", total: 8 },
+  { label: "Trilha Copilot 365",                  key: "Copilot", color: "#0078d4", total: 5 },
 ];
 
 export default function Dashboard() {
   const [name, setName] = useState("");
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [mounted, setMounted] = useState(false);
+  const [llm] = useLLMPreference();
 
   useEffect(() => {
     const storedName = localStorage.getItem("user_name") ?? "";
@@ -59,7 +66,10 @@ export default function Dashboard() {
   const totalExercises = ALL_EXERCISES.length;
   const pct = Math.round((totalDone / totalExercises) * 100);
 
-  const nextExercise = ALL_EXERCISES.find(ex => !completed.has(ex.href)) ?? null;
+  const path = llm === "copilot"
+    ? [...ALL_EXERCISES.filter(ex => ex.act === "Copilot"), ...ALL_EXERCISES.filter(ex => ex.act !== "Copilot")]
+    : ALL_EXERCISES;
+  const nextExercise = path.find(ex => !completed.has(ex.href)) ?? null;
 
   const completedByAct = (actKey: string) =>
     ALL_EXERCISES.filter(ex => ex.act === actKey && completed.has(ex.href)).length;
@@ -170,7 +180,7 @@ export default function Dashboard() {
                     className="h-full rounded-full transition-all duration-500"
                     style={{
                       width: `${pctAct}%`,
-                      background: isGold ? "#d1a476" : "#4b6afc",
+                      background: act.color,
                     }}
                   />
                 </div>
