@@ -40,8 +40,47 @@ const acts = [
   },
 ];
 
+const copilotExercises = [
+{ href: "/exercises/cp0", n: "CP0", title: "Ensine ao Copilot quem é a sua empresa", desc: "O Copilot entrevista você e gera o documento de contexto usado em toda a trilha.", time: "20 min" },
+  { href: "/exercises/cp1", n: "CP1", title: "Copilot no Word, Excel e PowerPoint", desc: "Use: documentos, análises e apresentações com o contexto da empresa.", time: "25 min" },
+  { href: "/exercises/cp2", n: "CP2", title: "Automatize reuniões no Teams", desc: "Use: transcrição, resumo e action items automáticos — sem tomar nota.", time: "20 min" },
+  { href: "/exercises/cp3", n: "CP3", title: "Pesquisa e análise com Bing", desc: "Use: inteligência de mercado com dados de hoje, direto no Copilot.", time: "25 min" },
+  { href: "/exercises/cp4", n: "CP4", title: "Configure seu agente no Copilot Studio", desc: "Construa: um agente com o contexto da empresa, publicado no Teams.", time: "30 min" },
+  { href: "/exercises/cp5", n: "CP5", title: "Base de conhecimento corporativa", desc: "Construa: conecte o agente ao SharePoint e ele responde com seus documentos.", time: "35 min" },
+  { href: "/exercises/cp6", n: "CP6", title: "Agente que age: ações e briefing automático", desc: "Construa: o agente envia emails, avisa o time e trabalha sozinho toda segunda.", time: "35 min" },
+  { href: "/exercises/cp7", n: "CP7", title: "Governança: leve o agente para a empresa", desc: "Governe: riscos reais, briefing para o TI e política de uso do time.", time: "25 min" },
+]
+
+function CopilotList() {
+  return (
+    <>
+      {copilotExercises.map(({ href, n, title, desc, time }) => (
+        <Link
+          key={href}
+          href={href}
+          className="flex items-start gap-5 p-4 rounded-lg group transition-all"
+          style={{ border: "1px solid rgba(0,120,212,0.15)", background: "rgba(0,120,212,0.03)" }}
+          onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,120,212,0.07)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,120,212,0.3)"; }}
+          onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,120,212,0.03)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,120,212,0.15)"; }}
+        >
+          <span className="text-sm font-mono pt-0.5 w-6 shrink-0" style={{ color: "rgba(0,120,212,0.75)" }}>{n}</span>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>{title}</p>
+            <p className="text-xs mt-0.5" style={{ color: "var(--text-4)" }}>{desc}</p>
+          </div>
+          <div className="flex items-center gap-3 pt-0.5 shrink-0">
+            <span className="text-xs" style={{ color: "rgba(0,120,212,0.6)" }}>{time}</span>
+            <span className="text-sm" style={{ color: "rgba(0,120,212,0.5)" }}>→</span>
+          </div>
+        </Link>
+      ))}
+    </>
+  );
+}
+
 export default function ExercisesPage() {
   const [llm, , mounted] = useLLMPreference();
+  const isCopilot = mounted && llm === "copilot";
   return (
     <AppShell>
       {/* Intro */}
@@ -52,16 +91,16 @@ export default function ExercisesPage() {
           e um resultado concreto no final — algo que você pode usar na sua operação agora.
         </p>
         <p className="text-base leading-relaxed" style={{ color: "var(--text-4)" }}>
-          Você vai passar por 3 atos: primeiro sentir o que é possível com IA, depois
-          construir seu primeiro agente autônomo, e por fim conectar o agente às ferramentas
-          que sua equipe já usa no dia a dia.
+          {isCopilot
+            ? "Na trilha Copilot 365 você parte do que já tem: primeiro usa o Copilot no Word, Excel, Teams e Bing com o contexto da sua empresa, depois constrói um agente no Copilot Studio e, por fim, leva esse agente para o time com regras claras."
+            : "Você vai passar por 3 atos: primeiro sentir o que é possível com IA, depois construir seu primeiro agente autônomo, e por fim conectar o agente às ferramentas que sua equipe já usa no dia a dia."}
         </p>
       </div>
 
       {/* LLM Selector */}
       <LLMSelector />
 
-      {mounted && llm === "copilot" ? (
+      {isCopilot ? (
         <div
           className="mb-10 p-5 rounded-xl flex flex-col sm:flex-row sm:items-center gap-4"
           style={{ border: "1px solid rgba(0,120,212,0.3)", background: "rgba(0,120,212,0.05)" }}
@@ -73,13 +112,13 @@ export default function ExercisesPage() {
               Comece pelo CP0. O Copilot Studio só entra no CP4 — se não tiver acesso a ele, fale com o TI até lá.
             </p>
           </div>
-          <a
-            href="#copilot"
+          <Link
+            href="/exercises/cp0"
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-opacity hover:opacity-80 shrink-0"
             style={{ background: "rgba(0,120,212,0.15)", color: "#0078d4", border: "1px solid rgba(0,120,212,0.3)" }}
           >
-            Ir para a trilha ↓
-          </a>
+            Começar pelo CP0 →
+          </Link>
         </div>
       ) : (
       <div
@@ -104,6 +143,33 @@ export default function ExercisesPage() {
       )}
 
       <div className="mb-8 border-t" style={{ borderColor: "var(--border-sub)" }} />
+
+      {isCopilot && (
+        <div className="mb-12">
+          <div className="mb-5">
+            <div className="flex items-baseline justify-between mb-1">
+              <h2 className="text-sm font-semibold" style={{ color: "#0078d4" }}>Sua trilha — Copilot 365</h2>
+              <span className="text-xs" style={{ color: "rgba(0,120,212,0.75)" }}>8 exercícios · ~3h30</span>
+            </div>
+            <p className="text-sm" style={{ color: "var(--text-4)" }}>
+              Tudo no navegador e nos apps do Microsoft 365. Siga na ordem: cada exercício usa o que você fez no anterior.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <CopilotList />
+          </div>
+        </div>
+      )}
+
+      {isCopilot && (
+        <div className="mb-6 p-4 rounded-lg" style={{ border: "1px solid var(--border)", background: "var(--tint-2)" }}>
+          <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-2)" }}>Os exercícios abaixo usam outras ferramentas</p>
+          <p className="text-sm" style={{ color: "var(--text-4)" }}>
+            Os atos I a IV pedem Claude Code, Codex ou Gemini CLI instalados na máquina (<Link href="/setup" style={{ color: "var(--text-2)" }} className="underline">guia de instalação</Link>).
+            Ficam aqui caso você queira explorar depois da trilha.
+          </p>
+        </div>
+      )}
 
       <div className="mb-6">
         <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-5)" }}>
@@ -316,39 +382,13 @@ export default function ExercisesPage() {
               </div>
             </Link>
           ))}
-          {/* Copilot 365 divider */}
+          {/* Copilot 365 divider (shown here only when the track isn't already on top) */}
+          {!isCopilot && (<>
           <div id="copilot" className="pt-3 pb-1 scroll-mt-6">
             <p className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: "rgba(0,120,212,0.6)" }}>Copilot 365 — Microsoft 365 com IA</p>
           </div>
-          {[
-            { href: "/exercises/cp0", n: "CP0", title: "Ensine ao Copilot quem é a sua empresa", desc: "O Copilot entrevista você e gera o documento de contexto usado em toda a trilha.", time: "20 min" },
-            { href: "/exercises/cp1", n: "CP1", title: "Copilot no Word, Excel e PowerPoint", desc: "Use: documentos, análises e apresentações com o contexto da empresa.", time: "25 min" },
-            { href: "/exercises/cp2", n: "CP2", title: "Automatize reuniões no Teams", desc: "Use: transcrição, resumo e action items automáticos — sem tomar nota.", time: "20 min" },
-            { href: "/exercises/cp3", n: "CP3", title: "Pesquisa e análise com Bing", desc: "Use: inteligência de mercado com dados de hoje, direto no Copilot.", time: "25 min" },
-            { href: "/exercises/cp4", n: "CP4", title: "Configure seu agente no Copilot Studio", desc: "Construa: um agente com o contexto da empresa, publicado no Teams.", time: "30 min" },
-            { href: "/exercises/cp5", n: "CP5", title: "Base de conhecimento corporativa", desc: "Construa: conecte o agente ao SharePoint e ele responde com seus documentos.", time: "35 min" },
-            { href: "/exercises/cp6", n: "CP6", title: "Agente que age: ações e briefing automático", desc: "Construa: o agente envia emails, avisa o time e trabalha sozinho toda segunda.", time: "35 min" },
-            { href: "/exercises/cp7", n: "CP7", title: "Governança: leve o agente para a empresa", desc: "Governe: riscos reais, briefing para o TI e política de uso do time.", time: "25 min" },
-          ].map(({ href, n, title, desc, time }) => (
-            <Link
-              key={href}
-              href={href}
-              className="flex items-start gap-5 p-4 rounded-lg group transition-all"
-              style={{ border: "1px solid rgba(0,120,212,0.15)", background: "rgba(0,120,212,0.03)" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,120,212,0.07)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,120,212,0.3)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,120,212,0.03)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,120,212,0.15)"; }}
-            >
-              <span className="text-sm font-mono pt-0.5 w-6 shrink-0" style={{ color: "rgba(0,120,212,0.75)" }}>{n}</span>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>{title}</p>
-                <p className="text-xs mt-0.5" style={{ color: "var(--text-4)" }}>{desc}</p>
-              </div>
-              <div className="flex items-center gap-3 pt-0.5 shrink-0">
-                <span className="text-xs" style={{ color: "rgba(0,120,212,0.6)" }}>{time}</span>
-                <span className="text-sm" style={{ color: "rgba(0,120,212,0.5)" }}>→</span>
-              </div>
-            </Link>
-          ))}
+          <CopilotList />
+          </>)}
         </div>
       </div>
 
