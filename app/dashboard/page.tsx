@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import AppShell from "../components/AppShell";
-import { PROGRESS_KEY, useLLMPreference } from "../components/ExerciseComponents";
+import { PROGRESS_KEY, LLM_CONFIG, type LLMChoice, useLLMPreference } from "../components/ExerciseComponents";
 
 // Order matters: nextExercise walks this array to find the first incomplete item,
 // so the sequence here defines the suggested curriculum path shown on the dashboard.
@@ -51,7 +51,7 @@ export default function Dashboard() {
   const [name, setName] = useState("");
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [mounted, setMounted] = useState(false);
-  const [llm] = useLLMPreference();
+  const [llm, selectLlm, llmMounted, llmChosen] = useLLMPreference();
 
   useEffect(() => {
     const storedName = localStorage.getItem("user_name") ?? "";
@@ -63,7 +63,10 @@ export default function Dashboard() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted || !llmMounted) return null;
+
+  // Same rule as the sidebar: students with CLI progress from before the picker count as having chosen.
+  const chosen = llmChosen || ALL_EXERCISES.some(ex => ex.act !== "Copilot" && completed.has(ex.href));
 
   const totalDone = completed.size;
   const totalExercises = ALL_EXERCISES.length;
@@ -126,8 +129,37 @@ export default function Dashboard() {
           ))}
         </div>
 
+        {/* Tool picker — the suggested path depends on the tool, so ask before suggesting */}
+        {!chosen && (
+          <div className="p-4 rounded-xl" style={{ background: "rgba(75,106,252,0.06)", border: "1px solid rgba(75,106,252,0.25)" }}>
+            <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-1)" }}>Para começar: qual ferramenta de IA você usa?</p>
+            <p className="text-xs mb-4" style={{ color: "var(--text-4)" }}>
+              A sua trilha depende disso. Quem usa Microsoft 365 segue a trilha Copilot, sem instalar nada. Dá para mudar depois.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {(["claude", "openai", "gemini", "copilot"] as LLMChoice[]).map((key) => {
+                const c = LLM_CONFIG[key];
+                return (
+                  <button
+                    key={key}
+                    onClick={() => selectLlm(key)}
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-80"
+                    style={{ background: c.bg, color: c.color, border: `1px solid ${c.color}40` }}
+                  >
+                    <span className="w-2 h-2 rounded-full shrink-0" style={{ background: c.color }} />
+                    <span className="flex flex-col items-start leading-tight">
+                      {c.vendor}
+                      <span className="text-[10px] font-normal opacity-70">{c.name}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Next exercise */}
-        {nextExercise && (
+        {chosen && nextExercise && (
           <Link
             href={nextExercise.href}
             className="flex items-center justify-between p-4 rounded-xl transition-all"
@@ -137,7 +169,7 @@ export default function Dashboard() {
           >
             <div>
               <p className="text-xs mb-1" style={{ color: "rgba(75,106,252,0.7)" }}>
-                Continuar — {nextExercise.act} · {nextExercise.duration}
+                {totalDone === 0 ? "Começar" : "Continuar"} — {nextExercise.act === "Copilot" ? "Trilha Copilot 365" : nextExercise.act} · {nextExercise.duration}
               </p>
               <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>{nextExercise.title}</p>
             </div>
