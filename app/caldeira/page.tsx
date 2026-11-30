@@ -32,6 +32,7 @@ const acts = [
   { n: "Ato II",  title: "Construa Seu Primeiro Agente", time: "~1h50" },
   { n: "Ato III", title: "Conecte ao Mundo Real",        time: "~1h25" },
   { n: "Ato IV",  title: "Missões Complementares",       time: "missões", gold: true },
+  { n: "M365",    title: "Trilha Copilot 365",           time: "~3h30", copilot: true },
 ];
 
 export default function CaldeiraCamp() {
@@ -104,7 +105,7 @@ export default function CaldeiraCamp() {
 <tr><td style="background:#ffffff;padding:40px;">
   <p style="margin:0 0 20px;font-size:16px;color:#334155;">Olá, <strong>${firstName}</strong> 👋</p>
   <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#334155;">Você chegou aqui pelo AI Day Caldeira — ótima escolha. Seu acesso ao AI Builder Camp está liberado.</p>
-  <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#334155;">O camp tem 19 exercícios práticos para você aprender a usar IA como uma ferramenta real de trabalho — não como um chatbot, mas como um agente que trabalha dentro da sua empresa.</p>
+  <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#334155;">O camp tem 28 exercícios práticos para você aprender a usar IA como uma ferramenta real de trabalho — não como um chatbot, mas como um agente que trabalha dentro da sua empresa.</p>
   <table cellpadding="0" cellspacing="0" style="margin:0 0 32px;">
     <tr><td style="background:#ff8e6c;border-radius:0;">
       <a href="${courseUrl}" style="display:block;padding:14px 28px;font-size:15px;font-weight:700;color:#000000;text-decoration:none;letter-spacing:0.02em;">Acessar o curso →</a>
@@ -115,6 +116,7 @@ export default function CaldeiraCamp() {
     <tr><td style="padding:12px 0;border-top:1px solid #f1f5f9;"><p style="margin:0 0 2px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Ato I</p><p style="margin:0 0 3px;font-size:14px;font-weight:600;color:#0f172a;">Entenda o poder dos Agentes</p><p style="margin:0;font-size:13px;color:#64748b;">6 exercícios práticos — de um produto digital ao briefing semanal automatizado.</p></td></tr>
     <tr><td style="padding:12px 0;border-top:1px solid #f1f5f9;"><p style="margin:0 0 2px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Ato II</p><p style="margin:0 0 3px;font-size:14px;font-weight:600;color:#0f172a;">Construa seu primeiro Agente</p><p style="margin:0;font-size:13px;color:#64748b;">Agentes autônomos que monitoram mercado, produzem conteúdo e fazem due diligence.</p></td></tr>
     <tr><td style="padding:12px 0;border-top:1px solid #f1f5f9;"><p style="margin:0 0 2px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Ato III</p><p style="margin:0 0 3px;font-size:14px;font-weight:600;color:#0f172a;">Conecte ao mundo real</p><p style="margin:0;font-size:13px;color:#64748b;">Agente com busca web, documentos do Drive e Slack — tudo integrado.</p></td></tr>
+    <tr><td style="padding:12px 0;border-top:1px solid #f1f5f9;"><p style="margin:0 0 2px;font-size:11px;font-weight:700;color:#0078d4;text-transform:uppercase;">Trilha Copilot 365</p><p style="margin:0 0 3px;font-size:14px;font-weight:600;color:#0f172a;">Para quem usa Microsoft 365</p><p style="margin:0;font-size:13px;color:#64748b;">8 exercícios no Word, Excel, Teams e Copilot Studio — sem instalar nada. Na plataforma, escolha Microsoft como ferramenta.</p></td></tr>
   </table>
   <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0;padding:20px;margin-bottom:28px;">
     <p style="margin:0 0 8px;font-size:14px;font-weight:600;color:#0f172a;">Antes de começar</p>
@@ -205,7 +207,7 @@ export default function CaldeiraCamp() {
           </h1>
 
           <p style={{ fontSize: "15px", lineHeight: 1.6, color: C.muted, marginBottom: "8px" }}>
-            19 exercícios para profissionais que querem sair do prompt solto e aprender a criar agentes,
+            28 exercícios para profissionais que querem sair do prompt solto e aprender a criar agentes,
             automações e workflows com IA aplicados ao negócio.
           </p>
           <p style={{ fontSize: "13px", lineHeight: 1.6, color: "#9a9a94", marginBottom: "32px" }}>
@@ -218,7 +220,7 @@ export default function CaldeiraCamp() {
             style={{ paddingBottom: "32px", marginBottom: "32px", borderBottom: `1px solid ${C.line}` }}
           >
             {[
-              { value: "19+", label: "exercícios no total" },
+              { value: "28", label: "exercícios no total" },
               { value: "4",   label: "atos progressivos" },
               { value: "5h",  label: "do zero à IA Agêntica" },
               { value: "4",   label: "ferramentas compatíveis" },
@@ -290,9 +292,9 @@ export default function CaldeiraCamp() {
                   borderBottom: `1px solid ${C.line}`,
                 }}
               >
-                <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: act.gold ? C.salmon : C.muted, width: "52px", flexShrink: 0 }}>{act.n}</span>
+                <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: act.gold ? C.salmon : act.copilot ? "#0078d4" : C.muted, width: "52px", flexShrink: 0 }}>{act.n}</span>
                 <span style={{ fontSize: "14px", fontWeight: 600, color: C.black, flex: 1 }}>{act.title}</span>
-                <span style={{ fontSize: "11px", color: act.gold ? C.salmon : C.muted, flexShrink: 0 }}>{act.time}</span>
+                <span style={{ fontSize: "11px", color: act.gold ? C.salmon : act.copilot ? "#0078d4" : C.muted, flexShrink: 0 }}>{act.time}</span>
               </div>
             ))}
           </div>

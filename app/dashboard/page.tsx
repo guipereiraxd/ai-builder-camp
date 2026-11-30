@@ -68,9 +68,25 @@ export default function Dashboard() {
   // Same rule as the sidebar: students with CLI progress from before the picker count as having chosen.
   const chosen = llmChosen || ALL_EXERCISES.some(ex => ex.act !== "Copilot" && completed.has(ex.href));
 
-  const totalDone = completed.size;
-  const totalExercises = ALL_EXERCISES.length;
+  // Stats count the person's own track: Copilot users see 8, CLI users see acts I–IV (20).
+  // Before any choice, everything counts.
+  const isCopilot = chosen && llm === "copilot";
+  const trackExercises = !chosen ? ALL_EXERCISES
+    : isCopilot ? ALL_EXERCISES.filter(ex => ex.act === "Copilot")
+    : ALL_EXERCISES.filter(ex => ex.act !== "Copilot");
+  const trackActs = !chosen ? ACTS : isCopilot ? ACTS.filter(a => a.key === "Copilot") : ACTS.filter(a => a.key !== "Copilot");
+
+  const totalDone = trackExercises.filter(ex => completed.has(ex.href)).length;
+  const totalExercises = trackExercises.length;
   const pct = Math.round((totalDone / totalExercises) * 100);
+  const trackComplete = chosen && totalDone === totalExercises;
+
+  const minutesLeft = trackExercises
+    .filter(ex => !completed.has(ex.href))
+    .reduce((sum, ex) => sum + (parseInt(ex.duration) || 0), 0);
+  const timeLeft = minutesLeft >= 60
+    ? `${Math.floor(minutesLeft / 60)}h${minutesLeft % 60 ? String(minutesLeft % 60).padStart(2, "0") : ""}`
+    : `${minutesLeft}min`;
 
   const path = llm === "copilot"
     ? [...ALL_EXERCISES.filter(ex => ex.act === "Copilot"), ...ALL_EXERCISES.filter(ex => ex.act !== "Copilot")]
@@ -105,7 +121,7 @@ export default function Dashboard() {
           {totalDone === 0
             ? "Você ainda não completou exercícios. Que tal começar agora?"
             : totalDone === totalExercises
-            ? "Você completou todos os exercícios. Impressionante!"
+            ? (isCopilot ? "Você completou a trilha Copilot 365. Impressionante!" : "Você completou todos os exercícios. Impressionante!")
             : `Você concluiu ${totalDone} de ${totalExercises} exercícios. Continue assim.`}
         </p>
 
@@ -113,8 +129,10 @@ export default function Dashboard() {
         <div className="grid grid-cols-3 gap-3 mb-6">
           {[
             { value: `${totalDone}`, sub: `/${totalExercises}`, label: "concluídos" },
-            { value: `${pct}%`, sub: "", label: "do curso" },
-            { value: `${ACTS.filter(a => completedByAct(a.key) === a.total).length}`, sub: "/4", label: "atos completos" },
+            { value: `${pct}%`, sub: "", label: isCopilot ? "da trilha" : "do curso" },
+            isCopilot
+              ? (minutesLeft > 0 ? { value: timeLeft, sub: "", label: "para concluir a trilha" } : { value: "✓", sub: "", label: "trilha concluída" })
+              : { value: `${trackActs.filter(a => completedByAct(a.key) === a.total).length}`, sub: `/${trackActs.length}`, label: "atos completos" },
           ].map(({ value, sub, label }) => (
             <div
               key={label}
@@ -159,7 +177,7 @@ export default function Dashboard() {
         )}
 
         {/* Next exercise */}
-        {chosen && nextExercise && (
+        {chosen && !trackComplete && nextExercise && (
           <Link
             href={nextExercise.href}
             className="flex items-center justify-between p-4 rounded-xl transition-all"
@@ -178,14 +196,18 @@ export default function Dashboard() {
         )}
       </div>
 
-      {totalDone === totalExercises && nextExercise === null && (
+      {trackComplete && (
         <div
           className="mb-8 p-4 rounded-xl"
           style={{ background: "rgba(74,222,128,0.08)", border: "1px solid rgba(74,222,128,0.2)" }}
         >
-          <p className="text-sm font-semibold" style={{ color: "#4ade80" }}>✓ Curso completo!</p>
+          <p className="text-sm font-semibold" style={{ color: "#4ade80" }}>
+            {isCopilot ? "✓ Trilha Copilot 365 completa!" : "✓ Curso completo!"}
+          </p>
           <p className="text-sm mt-1" style={{ color: "var(--text-4)" }}>
-            Você concluiu todos os exercícios e missões. Que tal explorar a Secret Zone?
+            {isCopilot
+              ? "Você foi do contexto da empresa à governança do agente. Os atos I a IV usam ferramentas de linha de comando — explore quando quiser."
+              : "Você concluiu todos os exercícios e missões. Que tal explorar a Secret Zone?"}
           </p>
         </div>
       )}

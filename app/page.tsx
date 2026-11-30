@@ -215,7 +215,7 @@ export default function Home() {
             style={{ color: "#4b6afc", background: "rgba(75,106,252,0.1)" }}
           >
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#4b6afc" }} />
-            Acesso gratuito · 19+ exercícios
+            Acesso gratuito · 28 exercícios
           </div>
           <ThemeToggle />
         </div>
@@ -258,7 +258,7 @@ export default function Home() {
             style={{ borderBottom: "1px solid #1e2026" }}
           >
             {[
-              { value: "19+", label: "exercícios no total" },
+              { value: "28", label: "exercícios no total" },
               { value: "4", label: "atos progressivos" },
               { value: "5h", label: "do zero à IA Agêntica" },
               { value: "3", label: "ferramentas compatíveis" },

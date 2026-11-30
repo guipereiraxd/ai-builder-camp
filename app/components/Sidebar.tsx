@@ -216,7 +216,10 @@ export default function Sidebar() {
 
   const isOpen = (label: string) => !mounted || !collapsed.has(label);
 
-  const exerciseItems = allExerciseItems;
+  // Progress counts the person's own track (Copilot: 8, CLI: acts I–IV); everything before a choice.
+  const exerciseItems = !(ready && chosen) ? allExerciseItems
+    : llm === "copilot" ? copilotNav.filter(item => item.href && item.duration)
+    : cliNav.filter(item => item.href && item.duration);
   const totalExercises = exerciseItems.length;
   const completedCount = mounted ? exerciseItems.filter(item => isCompleted(item.href!)).length : 0;
   const progressPct = totalExercises > 0 ? Math.round((completedCount / totalExercises) * 100) : 0;
@@ -241,7 +244,7 @@ export default function Sidebar() {
         {/* Progress bar */}
         <div>
           <div className="flex justify-between mb-1">
-            <span className="text-[10px]" style={{ color: "var(--text-5)" }}>Progresso geral</span>
+            <span className="text-[10px]" style={{ color: "var(--text-5)" }}>{ready && chosen ? (llm === "copilot" ? "Trilha Copilot 365" : "Seu progresso") : "Progresso geral"}</span>
             <span className="text-[10px] font-semibold" style={{ color: "var(--text-4)" }}>{completedCount}/{totalExercises}</span>
           </div>
           <div className="h-1 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
