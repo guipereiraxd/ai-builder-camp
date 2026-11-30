@@ -327,6 +327,8 @@ export default function ExercisesPage() {
             { href: "/exercises/cp3", n: "CP3", title: "Pesquisa e análise com Bing", desc: "Use: inteligência de mercado com dados de hoje, direto no Copilot.", time: "25 min" },
             { href: "/exercises/cp4", n: "CP4", title: "Configure seu agente no Copilot Studio", desc: "Construa: um agente com o contexto da empresa, publicado no Teams.", time: "30 min" },
             { href: "/exercises/cp5", n: "CP5", title: "Base de conhecimento corporativa", desc: "Construa: conecte o agente ao SharePoint e ele responde com seus documentos.", time: "35 min" },
+            { href: "/exercises/cp6", n: "CP6", title: "Agente que age: ações e briefing automático", desc: "Construa: o agente envia emails, avisa o time e trabalha sozinho toda segunda.", time: "35 min" },
+            { href: "/exercises/cp7", n: "CP7", title: "Governança: leve o agente para a empresa", desc: "Governe: riscos reais, briefing para o TI e política de uso do time.", time: "25 min" },
           ].map(({ href, n, title, desc, time }) => (
             <Link
               key={href}

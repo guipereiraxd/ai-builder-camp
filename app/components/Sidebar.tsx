@@ -47,6 +47,8 @@ const nav = [
   { label: "CP3 Pesquisa com Bing", href: "/exercises/cp3", duration: "25 min", copilot: true },
   { label: "CP4 Agente no Copilot Studio", href: "/exercises/cp4", duration: "30 min", copilot: true },
   { label: "CP5 Conhecimento no SharePoint", href: "/exercises/cp5", duration: "35 min", copilot: true },
+  { label: "CP6 Agente que age", href: "/exercises/cp6", duration: "35 min", copilot: true },
+  { label: "CP7 Governança", href: "/exercises/cp7", duration: "25 min", copilot: true },
 ];
 
 function LLMSwitcher() {

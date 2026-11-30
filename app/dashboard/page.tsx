@@ -34,6 +34,8 @@ const ALL_EXERCISES = [
   { href: "/exercises/cp3", title: "Pesquisa e análise com Bing",            act: "Copilot", duration: "25 min" },
   { href: "/exercises/cp4", title: "Configure seu agente no Copilot Studio", act: "Copilot", duration: "30 min" },
   { href: "/exercises/cp5", title: "Base de conhecimento corporativa",       act: "Copilot", duration: "35 min" },
+  { href: "/exercises/cp6", title: "Agente que age: ações e briefing",       act: "Copilot", duration: "35 min" },
+  { href: "/exercises/cp7", title: "Governança: leve o agente para a empresa", act: "Copilot", duration: "25 min" },
 ];
 
 // total must match the number of exercises with that act key in ALL_EXERCISES above.
@@ -42,7 +44,7 @@ const ACTS = [
   { label: "Ato II — Construa o Agente",          key: "Ato II",  color: "#4b6afc", total: 3 },
   { label: "Ato III — Conecte ao Mundo Real",     key: "Ato III", color: "#4b6afc", total: 3 },
   { label: "Ato IV — Missões",                    key: "Missões", color: "#d1a476", total: 8 },
-  { label: "Trilha Copilot 365",                  key: "Copilot", color: "#0078d4", total: 6 },
+  { label: "Trilha Copilot 365",                  key: "Copilot", color: "#0078d4", total: 8 },
 ];
 
 export default function Dashboard() {

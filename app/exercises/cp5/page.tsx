@@ -157,14 +157,14 @@ export default function CopilotCP5() {
       </Step>
 
       <div className="mt-8 p-5 rounded-xl" style={{ border: "1px solid rgba(0,120,212,0.2)", background: "rgba(0,120,212,0.04)" }}>
-        <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>✓ CP5 concluído — Trilha Copilot 365 completa</p>
+        <p className="text-sm font-semibold mb-2" style={{ color: "#0078d4" }}>✓ CP5 concluído</p>
         <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-4)" }}>
-          Você começou descrevendo a empresa, usou o Copilot no Office, no Teams e na web,
-          e terminou com um agente que conhece os documentos reais do negócio e atende o time inteiro.
-          Use esse agente como ponto de partida para outros times: RH, comercial, operações.
+          Seu agente agora responde com base nos documentos reais da empresa, não em conhecimento genérico.
+          Mas ele ainda só responde. No CP6 ele passa a agir: enviar emails, avisar o time e montar
+          um briefing sozinho toda segunda-feira.
         </p>
-        <Link href="/exercises" className="text-sm font-medium" style={{ color: "#0078d4" }}>
-          ← Voltar ao índice do curso
+        <Link href="/exercises/cp6" className="text-sm font-medium" style={{ color: "#0078d4" }}>
+          CP6: Agente que age →
         </Link>
       </div>
 
@@ -174,8 +174,8 @@ export default function CopilotCP5() {
         <Link href="/exercises/cp4" className="inline-flex items-center gap-2 px-4 py-2 text-sm transition-colors" style={{ color: "var(--text-4)" }}>
           ← CP4 Configure seu agente
         </Link>
-        <Link href="/exercises" className="inline-flex items-center gap-2 px-4 py-2 text-sm transition-colors" style={{ color: "var(--text-4)" }}>
-          Ver todos os exercícios →
+        <Link href="/exercises/cp6" className="inline-flex items-center gap-2 px-4 py-2 text-sm transition-colors" style={{ color: "#0078d4" }}>
+          CP6 Agente que age →
         </Link>
       </div>
     </AppShell>
