@@ -107,7 +107,7 @@ export default function ExercisesPage() {
 
       <div className="mb-6">
         <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-5)" }}>
-          12 exercícios · 3 atos · ~5 horas + missões complementares
+          12 exercícios · 3 atos · ~5 horas + 8 missões complementares + trilha Copilot 365 (8 exercícios, ~3h30)
         </p>
       </div>
 
