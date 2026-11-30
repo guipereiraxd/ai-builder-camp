@@ -132,14 +132,14 @@ function LLMSwitcher() {
       >
         <span className="w-2 h-2 rounded-full shrink-0" style={{ background: cfg.color }} />
         <span className="text-xs font-medium flex-1 text-left" style={{ color: cfg.color }}>{cfg.vendor}</span>
-        <code className="text-[10px]" style={{ color: cfg.color, opacity: 0.7 }}>{cfg.command}</code>
+        {cfg.command && <code className="text-[10px]" style={{ color: cfg.color, opacity: 0.7 }}>{cfg.command}</code>}
         <span className="text-[10px] ml-1" style={{ color: cfg.color, opacity: 0.5 }}>▾</span>
       </button>
 
       {/* Dropdown */}
       {open && (
         <div
-          className="absolute bottom-full left-0 right-0 mb-1 rounded-lg overflow-hidden z-50"
+          className="absolute top-full left-0 right-0 mt-1 rounded-lg overflow-hidden z-50 shadow-lg"
           style={{ border: "1px solid var(--border)", background: "var(--surface)" }}
         >
           {(["claude", "openai", "gemini", "copilot"] as LLMChoice[]).map((key) => {
@@ -154,7 +154,9 @@ function LLMSwitcher() {
               >
                 <span className="w-2 h-2 rounded-full shrink-0" style={{ background: active ? c.color : "var(--border)" }} />
                 <span className="font-medium">{c.vendor}</span>
-                <code className="ml-auto text-[10px] opacity-60">{c.command}</code>
+                {c.command
+                  ? <code className="ml-auto text-[10px] opacity-60">{c.command}</code>
+                  : <span className="ml-auto text-[10px] opacity-60">{c.name}</span>}
               </button>
             );
           })}
